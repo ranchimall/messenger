@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RanchiMall Wallet invite</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background:#0b141a; color:#e9edef;
+           display:flex; min-height:100vh; align-items:center; justify-content:center; }
+    .card { max-width: 28rem; margin: 1.5rem; padding: 1.5rem; background:#111b21;
+            border:1px solid #22343c; border-radius:1rem; text-align:center; }
+    a { display:inline-block; margin-top:1rem; padding:.8rem 1.2rem; border-radius:.6rem;
+        background:#6d83ff; color:#0b141a; text-decoration:none; font-weight:600; }
+    p { color:#8696a0; font-size:.9rem; line-height:1.6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>RanchiMall Wallet</h2>
+    <p id="msg">Opening the RanchiMall Messenger…</p>
+    <a id="open" href="#">Open RanchiMall Messenger</a>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search)
+    const code = params.get('code') || params.get('invite') || ''
+    const deep = 'ranchimall://wallet?code=' + encodeURIComponent(code)
+    const intent = 'intent://wallet?code=' + encodeURIComponent(code) +
+      '#Intent;scheme=ranchimall;package=com.ranchimall.peercloud;end'
+    const isAndroid = /Android/i.test(navigator.userAgent)
+    document.getElementById('open').href = isAndroid ? intent : deep
+    document.getElementById('msg').textContent =
+      code ? 'Opening the RanchiMall Messenger to join…' : 'Ask the admin for a new invite link.'
+    if (code) setTimeout(() => { location.href = isAndroid ? intent : deep }, 500)
+  </script>
+</body>
+</html>
