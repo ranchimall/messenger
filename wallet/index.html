@@ -24,11 +24,14 @@
     const params = new URLSearchParams(location.search)
     const invite = params.get('invite') || ''
     const deep = 'ranchimall://wallet?invite=' + invite
-    document.getElementById('open').href = deep
+    const intent = 'intent://wallet?invite=' + encodeURIComponent(invite) +
+      '#Intent;scheme=ranchimall;package=com.ranchimall.peercloud;end'
+    const isAndroid = /Android/i.test(navigator.userAgent)
+    document.getElementById('open').href = isAndroid ? intent : deep
     document.getElementById('msg').textContent =
       invite ? 'Opening the RanchiMall Messenger to join the wallet…'
              : 'Ask the admin for a new wallet invite link.'
-    if (invite) setTimeout(() => { location.href = deep }, 400)
+    if (invite) setTimeout(() => { location.href = isAndroid ? intent : deep }, 500)
   </script>
 </body>
 </html>
