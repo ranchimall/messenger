@@ -23,8 +23,12 @@
   <script>
     const params = new URLSearchParams(location.search)
     const code = params.get('code') || params.get('invite') || ''
-    const deep = 'ranchimall://wallet?code=' + encodeURIComponent(code)
-    const intent = 'intent://wallet?code=' + encodeURIComponent(code) +
+    const k = params.get('k') || ''
+    const a = params.get('a') || ''
+    const exp = params.get('exp') || ''
+    const qs = new URLSearchParams({ code, k, a, exp }).toString()
+    const deep = 'ranchimall://wallet?' + qs
+    const intent = 'intent://wallet?' + qs +
       '#Intent;scheme=ranchimall;package=com.ranchimall.peercloud;end'
     const isAndroid = /Android/i.test(navigator.userAgent)
     document.getElementById('open').href = isAndroid ? intent : deep
